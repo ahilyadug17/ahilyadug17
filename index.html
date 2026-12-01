@@ -249,8 +249,7 @@
       </div>
     </div>
     <div class="photo-frame">
-      <img src="profile.jpeg" alt="Portrait of Ahilya Dugar"
-           onerror="this.parentNode.innerHTML='<div class=&quot;photo-fallback&quot;>AD</div>'">
+      <img src="profile.jpeg" alt="Portrait of Ahilya Dugar" id="profilePhoto">
     </div>
   </div>
 </section>
@@ -494,6 +493,19 @@
 <footer>© 2026 Ahilya Dugar</footer>
 
 <script>
+/* Photo loader: GitHub Pages is case-sensitive, so try the usual spellings
+   of the filename before falling back to initials. */
+(function(){
+  var img = document.getElementById('profilePhoto');
+  if(!img) return;
+  var names = ['profile.jpeg','profile.jpg','profile.JPEG','profile.JPG','profile.png','profile.PNG'];
+  var i = 0;
+  img.addEventListener('error', function(){
+    i++;
+    if(i < names.length){ img.src = names[i]; }
+    else { img.parentNode.innerHTML = '<div class="photo-fallback">AD</div>'; }
+  });
+})();
 (function(){
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
   var items = [];
